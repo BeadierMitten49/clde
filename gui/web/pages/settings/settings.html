@@ -1,0 +1,72 @@
+<div style="flex:1; display:flex; overflow:hidden; position:relative;">
+
+  <div class="table-area" style="padding: 24px; overflow-y: auto;">
+
+    <div class="form-tabs" style="margin-bottom: 24px;">
+      <div class="form-tab active" onclick="switchSettingsTab(this, 'tab-telegram')">Telegram API</div>
+      <div class="form-tab" onclick="switchSettingsTab(this, 'tab-channel-templates')">Шаблоны каналов</div>
+      <div class="form-tab" onclick="switchSettingsTab(this, 'tab-post-templates')">Шаблоны постов</div>
+    </div>
+
+    <!-- Telegram API -->
+    <div id="tab-telegram" class="form-tab-content active">
+      <div class="form-header" style="margin-bottom: 16px;">
+        <div class="form-title">Telegram API</div>
+        <div class="form-sub">// получить на my.telegram.org</div>
+      </div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>API ID</label>
+          <input type="text" id="apiId" placeholder="12345678">
+        </div>
+        <div class="form-group">
+          <label>API Hash</label>
+          <input type="text" id="apiHash" placeholder="0123456789abcdef...">
+        </div>
+      </div>
+    </div>
+
+    <!-- Шаблоны каналов -->
+    <div id="tab-channel-templates" class="form-tab-content">
+      <div class="form-header" style="margin-bottom: 16px;">
+        <div class="form-title">Шаблоны каналов</div>
+        <div class="form-sub">// переменные: {model_name}, {username_variant}</div>
+      </div>
+      <div class="form-grid">
+        <div class="form-group full">
+          <label>Шаблон названия</label>
+          <input type="text" id="titleTemplate" placeholder="{model_name}">
+          <div class="form-hint">Пример: <span class="mono">{model_name} | Official</span> → <span class="mono">Mia Khalifa | Official</span></div>
+        </div>
+        <div class="form-group full">
+          <label>Шаблон username</label>
+          <input type="text" id="usernameTemplate" placeholder="{username_variant}">
+          <div class="form-hint">Пример: <span class="mono">{username_variant}_fan</span> → <span class="mono">miakhalifa_fan</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Шаблоны постов -->
+    <div id="tab-post-templates" class="form-tab-content">
+      <div class="form-header" style="margin-bottom: 16px;">
+        <div class="form-title">Шаблоны постов</div>
+        <div class="form-sub">// переменные: {main_channel_link}</div>
+      </div>
+      <div class="form-grid">
+        <div class="form-group full">
+          <label>Шаблон текста поста</label>
+          <textarea id="postTextTemplate" rows="6" placeholder="Подписывайся: {main_channel_link}"></textarea>
+          <div class="form-hint">Пример: <span class="mono">Больше контента: {main_channel_link}</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="alert alert-error" id="settingsError"></div>
+    <div class="alert alert-success" id="settingsSuccess"></div>
+
+    <div class="form-actions" style="margin-top: 24px;">
+      <button class="btn btn-primary" id="saveSettingsBtn" onclick="submitSaveSettings()">Сохранить</button>
+    </div>
+
+  </div>
+</div>

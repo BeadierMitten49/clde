@@ -1,0 +1,201 @@
+<div style="flex:1; display:flex; overflow:hidden; position:relative;">
+
+  <!-- TABLE AREA -->
+  <div class="table-area">
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-label">Всего</div>
+        <div class="stat-value accent" id="statMainTotal">—</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Активных</div>
+        <div class="stat-value green" id="statMainActive">—</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Забанено</div>
+        <div class="stat-value red" id="statMainBanned">—</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Standby</div>
+        <div class="stat-value yellow" id="statMainStandby">—</div>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table id="table-main-channels">
+        <thead>
+          <tr>
+            <th class="checkbox-cell"><input type="checkbox" id="selectAllMain"></th>
+            <th class="sortable" onclick="sortTable('table-main-channels', 1)">
+              <span class="sort-wrap">Username<span class="sort-icon">
+                <svg width="7" height="5" viewBox="0 0 7 5" fill="none"><path d="M3.5 0L7 5H0z" fill="currentColor"/></svg>
+                <svg width="7" height="5" viewBox="0 0 7 5" fill="none"><path d="M3.5 5L0 0h7z" fill="currentColor"/></svg>
+              </span></span>
+            </th>
+            <th class="sortable" onclick="sortTable('table-main-channels', 2)">
+              <span class="sort-wrap">TG ID<span class="sort-icon">
+                <svg width="7" height="5" viewBox="0 0 7 5" fill="none"><path d="M3.5 0L7 5H0z" fill="currentColor"/></svg>
+                <svg width="7" height="5" viewBox="0 0 7 5" fill="none"><path d="M3.5 5L0 0h7z" fill="currentColor"/></svg>
+              </span></span>
+            </th>
+            <th class="sortable" onclick="sortTable('table-main-channels', 3)">
+              <span class="sort-wrap">Статус<span class="sort-icon">
+                <svg width="7" height="5" viewBox="0 0 7 5" fill="none"><path d="M3.5 0L7 5H0z" fill="currentColor"/></svg>
+                <svg width="7" height="5" viewBox="0 0 7 5" fill="none"><path d="M3.5 5L0 0h7z" fill="currentColor"/></svg>
+              </span></span>
+            </th>
+            <th class="sortable" onclick="sortTable('table-main-channels', 4)">
+              <span class="sort-wrap">Аккаунт<span class="sort-icon">
+                <svg width="7" height="5" viewBox="0 0 7 5" fill="none"><path d="M3.5 0L7 5H0z" fill="currentColor"/></svg>
+                <svg width="7" height="5" viewBox="0 0 7 5" fill="none"><path d="M3.5 5L0 0h7z" fill="currentColor"/></svg>
+              </span></span>
+            </th>
+            <th class="sortable" onclick="sortTable('table-main-channels', 5)">
+              <span class="sort-wrap">Ссылка<span class="sort-icon">
+                <svg width="7" height="5" viewBox="0 0 7 5" fill="none"><path d="M3.5 0L7 5H0z" fill="currentColor"/></svg>
+                <svg width="7" height="5" viewBox="0 0 7 5" fill="none"><path d="M3.5 5L0 0h7z" fill="currentColor"/></svg>
+              </span></span>
+            </th>
+          </tr>
+        </thead>
+        <tbody id="mainChannelsTableBody">
+          <tr>
+            <td colspan="6" style="text-align:center; color:var(--text3); font-family:'JetBrains Mono',monospace; font-size:12px; padding:32px;">
+              Загрузка...
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ACTIONS SIDEBAR -->
+  <div class="actions-sidebar">
+    <div class="actions-label">Действия</div>
+
+    <button class="btn btn-primary" onclick="showFormView('addMainChannelForm')">
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+        <path d="M6 1v10M1 6h10" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+      Добавить
+    </button>
+
+    <button class="btn btn-secondary" id="mainPostBtn" disabled onclick="openMainPostForm()">
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+        <path d="M1 1l10 5-10 5V7l7-1-7-1V1z" fill="currentColor"/>
+      </svg>
+      Опубликовать пост
+    </button>
+
+    <div class="divider"></div>
+
+    <button class="btn btn-danger" onclick="deleteSelectedMainChannels()">
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+        <path d="M2 3h8M5 3V2h2v1M4.5 3l.5 7M7.5 3l-.5 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+      Удалить
+    </button>
+
+    <div class="actions-info">
+      <div class="actions-info-label">Выбрано</div>
+      <div class="actions-info-val" id="selectedCount">0</div>
+      <div class="actions-info-sub">каналов</div>
+    </div>
+  </div>
+
+  <!-- ADD MAIN CHANNEL FORM -->
+  <div id="addMainChannelForm" class="form-view">
+    <button class="form-back" onclick="hideFormView()">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+        <path d="M9 2L4 7l5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      Назад
+    </button>
+
+    <div class="form-header">
+      <div class="form-title">Добавить основной канал</div>
+      <div class="form-sub">// выберите способ добавления</div>
+    </div>
+
+    <div class="form-tabs">
+      <div class="form-tab active" onclick="switchFormTab(this, 'tab-main-create')">Создать новый</div>
+      <div class="form-tab" onclick="switchFormTab(this, 'tab-main-existing')">Добавить существующий</div>
+    </div>
+
+    <!-- Создать новый -->
+    <div id="tab-main-create" class="form-tab-content active">
+      <div class="form-grid">
+        <div class="form-group full">
+          <label>Аккаунт</label>
+          <select id="mainCreateAccountId"></select>
+        </div>
+        <div class="form-group">
+          <label>Название канала</label>
+          <input type="text" id="mainCreateTitle" placeholder="Mia Khalifa Official">
+        </div>
+        <div class="form-group">
+          <label>Username</label>
+          <input type="text" id="mainCreateUsername" placeholder="miakhalifa_official">
+        </div>
+      </div>
+      <div class="alert alert-error" id="mainCreateError"></div>
+      <div class="form-actions">
+        <button class="btn btn-primary" id="createMainChannelBtn" onclick="submitCreateMainChannel()">Создать канал</button>
+      </div>
+    </div>
+
+    <!-- Добавить существующий -->
+    <div id="tab-main-existing" class="form-tab-content">
+      <div class="form-grid">
+        <div class="form-group full">
+          <label>Аккаунт</label>
+          <select id="mainExistingAccountId"></select>
+        </div>
+        <div class="form-group full">
+          <label>Ссылка на канал</label>
+          <input type="text" id="mainExistingLink" placeholder="t.me/miakhalifa или @miakhalifa">
+        </div>
+      </div>
+      <div class="alert alert-error" id="mainExistingError"></div>
+      <div class="form-actions">
+        <button class="btn btn-primary" id="registerMainChannelBtn" onclick="submitRegisterMainChannel()">Добавить канал</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SEND POST FORM -->
+  <div id="sendMainPostForm" class="form-view">
+    <button class="form-back" onclick="hideFormView()">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+        <path d="M9 2L4 7l5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      Назад
+    </button>
+
+    <div class="form-header">
+      <div class="form-title">Опубликовать пост</div>
+      <div class="form-sub" id="mainPostChannelName">// канал не выбран</div>
+    </div>
+
+    <div class="form-grid">
+      <div class="form-group full">
+        <label>Текст поста</label>
+        <textarea id="mainPostText" rows="6" placeholder="Введите текст поста..."></textarea>
+      </div>
+      <div class="form-group full">
+        <label>Медиа (опционально)</label>
+        <div class="upload-zone" id="mainMediaZone" onclick="document.getElementById('mainMediaInput').click()">
+          <input type="file" id="mainMediaInput" style="display:none" accept="image/*,video/*" multiple>
+          <div class="upload-text" id="mainMediaText">Нажмите чтобы выбрать фото/видео или <span>перетащите файлы</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="alert alert-error" id="mainPostError"></div>
+
+    <div class="form-actions">
+      <button class="btn btn-primary" id="sendMainPostBtn" onclick="submitSendMainPost()">Опубликовать</button>
+    </div>
+  </div>
+
+</div>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TG Manager</title>
+  <script type="text/javascript" src="/eel.js"></script>
+  <link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">
+    <div class="nav-logo-text">TG Manager</div>
+    <div class="nav-logo-sub">v2.0.0 — alpha</div>
+  </div>
+
+  <div class="nav-items">
+    <div class="nav-item active" onclick="switchPage('accounts', this)">
+      <svg class="nav-icon" viewBox="0 0 16 16" fill="none">
+        <circle cx="8" cy="5" r="3" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M2 13c0-3 2.7-5 6-5s6 2 6 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+      Аккаунты
+    </div>
+    <div class="nav-item" onclick="switchPage('main_channels', this)">
+      <svg class="nav-icon" viewBox="0 0 16 16" fill="none">
+        <rect x="2" y="3" width="12" height="10" rx="2" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M5 7h6M5 10h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        <circle cx="13" cy="3" r="2.5" fill="var(--accent)"/>
+      </svg>
+      Осн. каналы
+    </div>
+    <div class="nav-item" onclick="switchPage('channels', this)">
+      <svg class="nav-icon" viewBox="0 0 16 16" fill="none">
+        <rect x="2" y="3" width="12" height="10" rx="2" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M5 7h6M5 10h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+      Каналы
+    </div>
+    <div class="nav-item" onclick="switchPage('models', this)">
+      <svg class="nav-icon" viewBox="0 0 16 16" fill="none">
+        <circle cx="6" cy="5" r="2.5" stroke="currentColor" stroke-width="1.5"/>
+        <circle cx="11" cy="7" r="2" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M1 13c0-2.5 2.2-4 5-4s5 1.5 5 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M11 11c1.5 0 3 .8 3 2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+      Модели
+    </div>
+    <div class="nav-item" onclick="switchPage('settings', this)">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+        <circle cx="8" cy="8" r="2.5" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M8 1v2M8 13v2M1 8h2M13 8h2M3.05 3.05l1.41 1.41M11.54 11.54l1.41 1.41M3.05 12.95l1.41-1.41M11.54 4.46l1.41-1.41" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+      Настройки
+    </div>
+    <div class="nav-item" onclick="switchPage('stats', this)">
+      <svg class="nav-icon" viewBox="0 0 16 16" fill="none">
+        <path d="M2 12L6 7l3 3 5-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      Статистика
+    </div>
+  </div>
+
+  <div class="nav-bottom">
+    <div class="nav-status">
+      <div class="status-dot"></div>
+      <div class="status-text">БД подключена</div>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <div class="topbar">
+    <span class="page-title" id="pageTitle">Аккаунты</span>
+    <span class="page-count" id="pageCount">0 записей</span>
+  </div>
+  <div class="content">
+    <div id="pageContainer" style="flex:1; display:flex; flex-direction:column; overflow:hidden; position:relative;"></div>
+  </div>
+</main>
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>

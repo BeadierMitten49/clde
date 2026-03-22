@@ -1,0 +1,281 @@
+<div style="flex:1; display:flex; overflow:hidden; position:relative;">
+
+  <!-- TABLE AREA -->
+  <div class="table-area" id="accountsTableArea">
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-label">Всего</div>
+
+  <!-- STATUS POPUP -->
+  <div id="statusPopup" style="display:none; position:absolute; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,0.5); z-index:20; align-items:center; justify-content:center;">
+    <div style="background:var(--bg3); border:1px solid var(--border2); border-radius:12px; padding:24px; width:280px;">
+      <div style="font-size:14px; font-weight:700; margin-bottom:16px;">Изменить статус</div>
+      <div style="display:flex; flex-direction:column; gap:8px;">
+        <button class="btn btn-ghost" onclick="applyStatus('active')">
+          <span class="badge badge-green"><span class="badge-dot"></span>active</span>
+        </button>
+        <button class="btn btn-ghost" onclick="applyStatus('cooldown')">
+          <span class="badge badge-yellow"><span class="badge-dot"></span>cooldown</span>
+        </button>
+        <button class="btn btn-ghost" onclick="applyStatus('banned')">
+          <span class="badge badge-red"><span class="badge-dot"></span>banned</span>
+        </button>
+      </div>
+      <div class="divider" style="margin:16px 0;"></div>
+      <button class="btn btn-ghost" onclick="hideStatusPopup()">Отмена</button>
+    </div>
+  </div>
+        <div class="stat-value accent" id="statTotal">—</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Активных</div>
+        <div class="stat-value green" id="statActive">—</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Забанено</div>
+        <div class="stat-value red" id="statBanned">—</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Cooldown</div>
+        <div class="stat-value yellow" id="statCooldown">—</div>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table id="table-accounts">
+        <thead>
+          <tr>
+            <th class="checkbox-cell"><input type="checkbox" id="selectAll"></th>
+            <th class="sortable" onclick="sortTable('table-accounts',1)">
+              <span class="sort-wrap">Телефон<span class="sort-icon">
+                <svg width="7" height="5" viewBox="0 0 7 5" fill="none"><path d="M3.5 0L7 5H0z" fill="currentColor"/></svg>
+                <svg width="7" height="5" viewBox="0 0 7 5" fill="none"><path d="M3.5 5L0 0h7z" fill="currentColor"/></svg>
+              </span></span>
+            </th>
+            <th class="sortable" onclick="sortTable('table-accounts',2)">
+              <span class="sort-wrap">Статус<span class="sort-icon">
+                <svg width="7" height="5" viewBox="0 0 7 5" fill="none"><path d="M3.5 0L7 5H0z" fill="currentColor"/></svg>
+                <svg width="7" height="5" viewBox="0 0 7 5" fill="none"><path d="M3.5 5L0 0h7z" fill="currentColor"/></svg>
+              </span></span>
+            </th>
+            <th class="sortable" onclick="sortTable('table-accounts',3)">
+              <span class="sort-wrap">Каналов<span class="sort-icon">
+                <svg width="7" height="5" viewBox="0 0 7 5" fill="none"><path d="M3.5 0L7 5H0z" fill="currentColor"/></svg>
+                <svg width="7" height="5" viewBox="0 0 7 5" fill="none"><path d="M3.5 5L0 0h7z" fill="currentColor"/></svg>
+              </span></span>
+            </th>
+            <th class="sortable" onclick="sortTable('table-accounts',4)">
+              <span class="sort-wrap">Последняя активность<span class="sort-icon">
+                <svg width="7" height="5" viewBox="0 0 7 5" fill="none"><path d="M3.5 0L7 5H0z" fill="currentColor"/></svg>
+                <svg width="7" height="5" viewBox="0 0 7 5" fill="none"><path d="M3.5 5L0 0h7z" fill="currentColor"/></svg>
+              </span></span>
+            </th>
+            <th>Бейджи</th>
+          </tr>
+        </thead>
+        <tbody id="accountsTableBody">
+          <tr>
+            <td colspan="6" style="text-align:center; color:var(--text3); font-family:'JetBrains Mono',monospace; font-size:12px; padding:32px;">
+              Загрузка...
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ACTIONS SIDEBAR -->
+  <div class="actions-sidebar">
+    <div class="actions-label">Действия</div>
+
+    <button class="btn btn-primary" onclick="showFormView('addAccountForm')">
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+        <path d="M6 1v10M1 6h10" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+      Добавить
+    </button>
+
+    <button class="btn btn-secondary" id="serverSessionBtn" disabled onclick="showFormView('serverSessionForm')">
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+        <rect x="1" y="3" width="10" height="7" rx="1.5" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M4 3V2a2 2 0 014 0v1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+      Серверная сессия
+    </button>
+
+    <button class="btn btn-ghost" onclick="showStatusPopup()">
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+        <circle cx="6" cy="6" r="4" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M6 4v2l1.5 1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+      Статус
+    </button>
+
+    <div class="divider"></div>
+
+    <button class="btn btn-danger" onclick="deleteSelected()">
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+        <path d="M2 3h8M5 3V2h2v1M4.5 3l.5 7M7.5 3l-.5 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+      Удалить
+    </button>
+
+    <div class="actions-info">
+      <div class="actions-info-label">Выбрано</div>
+      <div class="actions-info-val" id="selectedCount">0</div>
+      <div class="actions-info-sub">аккаунтов</div>
+    </div>
+  </div>
+
+  <!-- ADD ACCOUNT FORM -->
+  <div id="addAccountForm" class="form-view">
+    <button class="form-back" onclick="hideFormView()">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+        <path d="M9 2L4 7l5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      Назад
+    </button>
+
+    <div class="form-header">
+      <div class="form-title">Добавить аккаунт</div>
+      <div class="form-sub">// выберите способ авторизации</div>
+    </div>
+
+    <div class="form-tabs">
+      <div class="form-tab active" onclick="switchFormTab(this, 'tab-tdata')">tdata</div>
+      <div class="form-tab" onclick="switchFormTab(this, 'tab-qr')">QR-код</div>
+      <div class="form-tab" onclick="switchFormTab(this, 'tab-phone')">Телефон</div>
+    </div>
+
+    <!-- tdata tab -->
+    <div id="tab-tdata" class="form-tab-content active">
+      <div class="form-grid">
+        <div class="form-group full">
+          <label>tdata папка</label>
+          <div class="upload-zone" id="tdataZone" onclick="document.getElementById('tdataInput').click()">
+            <input type="file" id="tdataInput" style="display:none" webkitdirectory>
+            <div class="upload-text" id="tdataText">Перетащите папку tdata или <span>выберите файл</span></div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Телефон (опционально)</label>
+          <input type="text" id="tdataPhone" placeholder="+7 900 000-00-00">
+        </div>
+      </div>
+      <div class="alert alert-error" id="tdataError"></div>
+      <div class="form-actions">
+        <button class="btn btn-primary" id="tdataSubmit" onclick="submitTdata()">Добавить аккаунт</button>
+      </div>
+    </div>
+
+    <!-- QR tab -->
+    <div id="tab-qr" class="form-tab-content">
+      <div class="form-grid">
+        <div class="form-group full">
+          <label>QR-код</label>
+          <div class="qr-placeholder">
+            <svg width="56" height="56" viewBox="0 0 56 56" fill="none">
+              <rect x="4" y="4" width="20" height="20" rx="2" stroke="var(--text3)" stroke-width="1.5"/>
+              <rect x="9" y="9" width="10" height="10" fill="var(--text3)" rx="1"/>
+              <rect x="32" y="4" width="20" height="20" rx="2" stroke="var(--text3)" stroke-width="1.5"/>
+              <rect x="37" y="9" width="10" height="10" fill="var(--text3)" rx="1"/>
+              <rect x="4" y="32" width="20" height="20" rx="2" stroke="var(--text3)" stroke-width="1.5"/>
+              <rect x="9" y="37" width="10" height="10" fill="var(--text3)" rx="1"/>
+              <path d="M32 32h6v6h-6zM44 32h8v6h-8zM32 44h6v8h-6zM44 44h8v8h-8z" fill="var(--text3)"/>
+            </svg>
+            <div class="upload-text">Нажмите <span>Сгенерировать QR</span> для входа</div>
+          </div>
+        </div>
+      </div>
+      <div class="form-actions">
+        <button class="btn btn-primary">Сгенерировать QR</button>
+      </div>
+    </div>
+
+    <!-- Phone tab -->
+    <div id="tab-phone" class="form-tab-content">
+      <!-- Step 1: enter phone -->
+      <div id="phoneStep1">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Номер телефона</label>
+            <input type="text" id="phoneNumber" placeholder="+7 900 000-00-00">
+          </div>
+        </div>
+        <div class="alert alert-error" id="phoneError1"></div>
+        <div class="form-actions">
+          <button class="btn btn-primary" id="sendCodeBtn" onclick="sendCode()">Запросить код</button>
+        </div>
+      </div>
+
+      <!-- Step 2: enter code -->
+      <div id="phoneStep2" style="display:none">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Код подтверждения</label>
+            <input type="text" id="phoneCode" placeholder="12345" maxlength="5">
+          </div>
+        </div>
+        <div class="alert alert-error" id="phoneError2"></div>
+        <div class="form-actions">
+          <button class="btn btn-primary" id="confirmCodeBtn" onclick="confirmCode()">Подтвердить</button>
+          <button class="btn btn-ghost" onclick="resetPhoneFlow()">Назад</button>
+        </div>
+      </div>
+
+      <!-- Step 3: 2FA -->
+      <div id="phoneStep3" style="display:none">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Пароль 2FA</label>
+            <input type="password" id="phonePassword" placeholder="••••••••">
+          </div>
+        </div>
+        <div class="alert alert-error" id="phoneError3"></div>
+        <div class="form-actions">
+          <button class="btn btn-primary" id="confirm2faBtn" onclick="confirm2fa()">Войти</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- SERVER SESSION FORM -->
+  <div id="serverSessionForm" class="form-view">
+    <button class="form-back" onclick="hideFormView()">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+        <path d="M9 2L4 7l5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      Назад
+    </button>
+
+    <div class="form-header">
+      <div class="form-title">Серверная сессия</div>
+      <div class="form-sub" id="serverSessionAccountName">// аккаунт не выбран</div>
+    </div>
+
+    <!-- Step 1: create -->
+    <div id="serverStep1">
+      <div class="alert alert-error" id="serverError1"></div>
+      <div class="form-actions">
+        <button class="btn btn-primary" id="startServerSessionBtn" onclick="startServerSession()">Создать серверную сессию</button>
+      </div>
+    </div>
+
+    <!-- Step 2: 2FA -->
+    <div id="serverStep2" style="display:none">
+      <div class="form-grid">
+        <div class="form-group full">
+          <label>Пароль 2FA</label>
+          <input type="password" id="serverPassword" placeholder="••••••••">
+        </div>
+      </div>
+      <div class="alert alert-error" id="serverError2"></div>
+      <div class="form-actions">
+        <button class="btn btn-primary" id="confirmServerBtn" onclick="confirmServerSession2fa()">Войти</button>
+      </div>
+    </div>
+
+  </div>
+
+</div>
